@@ -7,24 +7,27 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.37">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Lecture 7 – Code Iteration">
   <title>R Programming for Biologists – Intro to Data Science</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -99,7 +102,7 @@
     code span.vs { color: #abe338; } /* VerbatimString */
     code span.wa { color: #dcc6e0; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-5fe7298417a20f8cea1ef3f23d79c19c.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f15fa517fecd0f64322dac60477da7b8.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -202,7 +205,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Lecture 7 – Code Iteration 
+Lecture 7 – Code Iteration
 </div>
 </div>
 </div>
@@ -337,16 +340,16 @@ Lecture 7 – Code Iteration
 <li>Square each integer between 1 and 5</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-code-line-numbers="|2|5|8|10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a><span class="co"># Loop across vector of numbers</span></span>
-<span id="cb2-2"><a></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>){</span>
-<span id="cb2-3"><a></a>  </span>
-<span id="cb2-4"><a></a>  <span class="co"># Square that number</span></span>
-<span id="cb2-5"><a></a>  square_k <span class="ot">&lt;-</span> k <span class="sc">*</span> k</span>
-<span id="cb2-6"><a></a>  </span>
-<span id="cb2-7"><a></a>  <span class="co"># Print that result</span></span>
-<span id="cb2-8"><a></a>  <span class="fu">print</span>(square_k)</span>
-<span id="cb2-9"><a></a>  </span>
-<span id="cb2-10"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-code-line-numbers="|2|5|8|10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Loop across vector of numbers</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>){</span>
+<span id="cb2-3"><a aria-label="3"></a>  </span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="co"># Square that number</span></span>
+<span id="cb2-5"><a aria-label="5"></a>  square_k <span class="ot">&lt;-</span> k <span class="sc">*</span> k</span>
+<span id="cb2-6"><a aria-label="6"></a>  </span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="co"># Print that result</span></span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="fu">print</span>(square_k)</span>
+<span id="cb2-9"><a aria-label="9"></a>  </span>
+<span id="cb2-10"><a aria-label="10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1
 [1] 4
@@ -502,16 +505,16 @@ Lecture 7 – Code Iteration
 <li>For instance:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" data-code-line-numbers="|8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a><span class="co"># Loop across vector of numbers</span></span>
-<span id="cb9-2"><a></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>){</span>
-<span id="cb9-3"><a></a>  </span>
-<span id="cb9-4"><a></a>  <span class="co"># Square that number</span></span>
-<span id="cb9-5"><a></a>  square_k <span class="ot">&lt;-</span> k <span class="sc">*</span> k</span>
-<span id="cb9-6"><a></a>  </span>
-<span id="cb9-7"><a></a>  <span class="co"># Print a message about that result</span></span>
-<span id="cb9-8"><a></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"The square of"</span>, k, <span class="st">"is"</span>, square_k))</span>
-<span id="cb9-9"><a></a></span>
-<span id="cb9-10"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" data-code-line-numbers="|8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Loop across vector of numbers</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>){</span>
+<span id="cb9-3"><a aria-label="3"></a>  </span>
+<span id="cb9-4"><a aria-label="4"></a>  <span class="co"># Square that number</span></span>
+<span id="cb9-5"><a aria-label="5"></a>  square_k <span class="ot">&lt;-</span> k <span class="sc">*</span> k</span>
+<span id="cb9-6"><a aria-label="6"></a>  </span>
+<span id="cb9-7"><a aria-label="7"></a>  <span class="co"># Print a message about that result</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"The square of"</span>, k, <span class="st">"is"</span>, square_k))</span>
+<span id="cb9-9"><a aria-label="9"></a></span>
+<span id="cb9-10"><a aria-label="10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "The square of 1 is 1"
 [1] "The square of 2 is 4"
@@ -698,21 +701,21 @@ Lecture 7 – Code Iteration
 <li>For example:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" data-code-line-numbers="|8|9|12|13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a><span class="co"># Test vector</span></span>
-<span id="cb16-2"><a></a>my_vec <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="sc">-</span><span class="dv">9</span>, <span class="sc">-</span><span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
-<span id="cb16-3"><a></a></span>
-<span id="cb16-4"><a></a><span class="co"># Loop across it</span></span>
-<span id="cb16-5"><a></a><span class="cf">for</span>(value <span class="cf">in</span> my_vec){</span>
-<span id="cb16-6"><a></a>  </span>
-<span id="cb16-7"><a></a>  <span class="co"># Make negative numbers positive</span></span>
-<span id="cb16-8"><a></a>  <span class="cf">if</span>(value <span class="sc">&lt;</span> <span class="dv">0</span>){ </span>
-<span id="cb16-9"><a></a>    <span class="fu">print</span>(value <span class="sc">*</span> <span class="sc">-</span><span class="dv">1</span>)</span>
-<span id="cb16-10"><a></a>    </span>
-<span id="cb16-11"><a></a>    <span class="co"># Take the square root of positive numbers</span></span>
-<span id="cb16-12"><a></a>  } <span class="cf">else</span> <span class="cf">if</span>(value <span class="sc">&gt;</span> <span class="dv">0</span>){</span>
-<span id="cb16-13"><a></a>      <span class="fu">print</span>(<span class="fu">sqrt</span>(value)) }</span>
-<span id="cb16-14"><a></a>  </span>
-<span id="cb16-15"><a></a>} <span class="co"># Close loop curly brace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" data-code-line-numbers="|8|9|12|13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="co"># Test vector</span></span>
+<span id="cb16-2"><a aria-label="2"></a>my_vec <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="sc">-</span><span class="dv">9</span>, <span class="sc">-</span><span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a><span class="co"># Loop across it</span></span>
+<span id="cb16-5"><a aria-label="5"></a><span class="cf">for</span>(value <span class="cf">in</span> my_vec){</span>
+<span id="cb16-6"><a aria-label="6"></a>  </span>
+<span id="cb16-7"><a aria-label="7"></a>  <span class="co"># Make negative numbers positive</span></span>
+<span id="cb16-8"><a aria-label="8"></a>  <span class="cf">if</span>(value <span class="sc">&lt;</span> <span class="dv">0</span>){ </span>
+<span id="cb16-9"><a aria-label="9"></a>    <span class="fu">print</span>(value <span class="sc">*</span> <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb16-10"><a aria-label="10"></a>    </span>
+<span id="cb16-11"><a aria-label="11"></a>    <span class="co"># Take the square root of positive numbers</span></span>
+<span id="cb16-12"><a aria-label="12"></a>  } <span class="cf">else</span> <span class="cf">if</span>(value <span class="sc">&gt;</span> <span class="dv">0</span>){</span>
+<span id="cb16-13"><a aria-label="13"></a>      <span class="fu">print</span>(<span class="fu">sqrt</span>(value)) }</span>
+<span id="cb16-14"><a aria-label="14"></a>  </span>
+<span id="cb16-15"><a aria-label="15"></a>} <span class="co"># Close loop curly brace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 10
 [1] 9
@@ -853,7 +856,7 @@ Lecture 7 – Code Iteration
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1146,7 +1149,8 @@ Lecture 7 – Code Iteration
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1155,8 +1159,69 @@ Lecture 7 – Code Iteration
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1170,6 +1235,7 @@ Lecture 7 – Code Iteration
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
